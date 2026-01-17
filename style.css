@@ -1,0 +1,622 @@
+:root {
+    /* PALETTE RAI */
+    --rai-blue-dark: #002677;
+    --rai-blue: #0044cc;
+    --rai-cyan: #00bfe7;
+    --white: #ffffff;
+    --gray-bg: #e6e9f0;
+    --text-dark: #1a1a1a;
+    
+    --sidebar-width: 400px;
+    --input-height: 55px;
+}
+
+body { 
+    font-family: 'Montserrat', sans-serif; 
+    background-color: var(--gray-bg); 
+    color: var(--text-dark); 
+    margin: 0;
+    padding: 0;
+    height: 100vh; 
+    width: 100vw;
+    overflow: hidden;  
+    display: flex;
+    flex-direction: column;
+}
+
+/* HEADER */
+header {
+    background-color: var(--rai-blue-dark);
+    color: white;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    z-index: 20;
+    flex-shrink: 0;
+    border-bottom: 5px solid var(--rai-cyan);
+}
+
+header h1 {
+    font-size: 2.2rem;
+    margin: 0;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Nuovo pulsante per info e gestione DB */
+.info-btn {
+    background-color: var(--rai-cyan);
+    color: var(--rai-blue-dark);
+    border: none;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 10px 20px;
+    border-radius: 8px;
+    transition: all 0.2s;
+    text-transform: uppercase;
+}
+.info-btn:hover {
+    background-color: #0088aa;
+    color: white;
+}
+
+/* TOOLBAR */
+.toolbar {
+    background: white;
+    padding: 15px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #cbd5e1;
+    flex-shrink: 0;
+    gap: 20px;
+}
+
+.mode-switch {
+    display: flex;
+    background: #e2e8f0;
+    padding: 6px;
+    border-radius: 12px;
+    gap: 5px;
+}
+
+.mode-switch button {
+    background: transparent;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    border-radius: 8px;
+    color: #64748b;
+    font-weight: 700;
+    transition: all 0.2s;
+    text-transform: uppercase;
+}
+
+.mode-switch button.active {
+    background: var(--rai-blue);
+    color: white;
+    box-shadow: 0 4px 6px rgba(0,68,204,0.3);
+}
+
+.master-actions {
+    display: flex;
+    gap: 20px;
+}
+
+.btn-master {
+    padding: 0 30px;
+    height: 60px;
+    font-size: 1.3rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 800;
+    color: white;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+    transition: transform 0.1s, box-shadow 0.1s;
+    text-transform: uppercase;
+}
+.btn-master:active { transform: translateY(4px); box-shadow: none; }
+.btn-send-all { background-color: #009933; }
+.btn-reset-all { background-color: #cc0000; }
+
+/* MAIN GRID */
+#main-content {
+    flex-grow: 1;
+    padding: 20px 40px;
+    overflow-y: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 20px;
+    height: 100%;
+    width: 100%;
+}
+
+.esp-card {
+    background: white;
+    border-radius: 12px;
+    padding: 15px 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    border-left: 10px solid var(--rai-blue);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Centra orizzontalmente tutti gli elementi */
+    position: relative; /* Abilita il posizionamento assoluto per l'IP */
+    padding-bottom: 5px; 
+}
+
+.card-header label {
+    font-weight: 900;
+    color: var(--rai-blue-dark);
+    font-size: 2.8rem; /* GRANDEZZA AUMENTATA */
+    text-transform: uppercase;
+    flex-grow: 1; 
+    text-align: center; /* CENTRATO */
+}
+.ip-badge {
+    font-size: 0.9rem;
+    font-weight: 600;
+    background: #e2e8f0;
+    padding: 4px 8px;
+    border-radius: 4px;
+    color: #64748b;
+}
+
+input[type="text"] {
+    width: 100%;
+    height: var(--input-height);
+    padding: 0 15px;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 1.3rem;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s;
+    background: #f8fafc;
+}
+input[type="text"]:focus {
+    border-color: var(--rai-cyan);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(0, 191, 231, 0.2);
+}
+
+.db-inputs { display: flex; gap: 10px; width: 100%; }
+.db-inputs input { flex: 1; }
+
+.card-actions { display: flex; gap: 15px; }
+.btn-card {
+    flex: 1;
+    height: 45px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: white;
+    text-transform: uppercase;
+    transition: opacity 0.2s;
+}
+.btn-card:hover { opacity: 0.85; }
+.btn-card-send { background-color: var(--rai-blue); }
+.btn-card-reset { background-color: #94a3b8; }
+
+/* SIDEBAR INFO */
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: var(--sidebar-width);
+    height: 100%;
+    background: #ffffff;
+    color: var(--text-dark);
+    box-shadow: -10px 0 30px rgba(0,0,0,0.3);
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 100;
+    padding: 40px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    border-left: 10px solid var(--rai-blue-dark);
+}
+
+.sidebar.open { transform: translateX(0); }
+
+.sidebar h3 {
+    font-size: 1.8rem;
+    color: var(--rai-blue-dark);
+    margin-top: 0;
+    border-bottom: 2px solid var(--rai-blue);
+    padding-bottom: 15px;
+    margin-bottom: 30px;
+}
+
+.sidebar p {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.code-box {
+    background: #f0f4f8;
+    padding: 15px;
+    border-radius: 6px;
+    font-family: monospace;
+    font-size: 1.1rem;
+    color: var(--rai-blue-dark);
+    overflow-x: auto;
+}
+
+.close-sidebar {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    font-weight: bold;
+    cursor: pointer;
+    color: #999;
+}
+
+/* STRUTTURA SIDEBAR */
+#databaseSidebar {
+    width: 300px;
+    background-color: #1a1a1a;
+    color: white;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #333;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.sidebar-info {
+    font-size: 0.85rem;
+    color: #bbb;
+    line-height: 1.4;
+    margin-bottom: 20px;
+}
+
+.db-stats {
+    background: #252525;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    font-size: 0.9rem;
+}
+
+.db-stats div {
+    margin: 5px 0;
+    color: #28a745;
+    font-weight: bold;
+}
+
+/* IL TASTO VERDE */
+.btn-download-db {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 15px 20px;
+    width: 100%;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    transition: transform 0.1s, background 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn-download-db:hover {
+    background-color: #218838;
+}
+
+.btn-download-db:active {
+    transform: scale(0.98);
+}
+
+.overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,38,119,0.6);
+    z-index: 90;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    backdrop-filter: blur(4px);
+}
+.overlay.active { opacity: 1; pointer-events: all; }
+
+.status-bar {
+    background: var(--rai-blue-dark);
+    color: white;
+    text-align: center;
+    padding: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    position: relative; 
+}
+
+.status-bar.automatic {
+    background: #002677; /* Verde più scuro per segnalare l'automazione */
+}
+
+/* FOOTER PERSONALIZZATO - Francesco Loiudice */
+.app-footer {
+    background-color: var(--rai-blue-dark);
+    color: rgba(255, 255, 255, 0.4); /* Testo più tenue */
+    height: 25px;                   /* Altezza ridotta */
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;      /* Sposta tutto a destra */
+    padding-right: 50px;            /* Margine dal bordo destro */
+    font-size: 0.9rem;              /* Testo più piccolo */
+    letter-spacing: 0.5px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    flex-shrink: 0;
+    width: 100%;
+    z-index: 30;
+    pointer-events: none;           /* Non intralcia i click */
+}
+
+/* Assicurati che il contenitore principale occupi lo spazio correttamente */
+body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* Modifica se necessario il contenitore della griglia per non essere coperto */
+#espControlGrid {
+    flex: 1; /* Prende tutto lo spazio tra header e footer */
+    overflow-y: auto;
+    padding-bottom: 20px;
+}
+
+
+/* STILI PAGINA GESTIONE DB */
+.db-column {
+    flex: 1;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.db-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.db-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+
+.db-item-text {
+    font-size: 1rem;
+    color: #333;
+}
+
+/* Le azioni (matita e cestino) sono nascoste di default */
+.db-item-actions {
+    opacity: 0;
+    transition: opacity 0.2s;
+    display: flex;
+    gap: 10px;
+}
+
+/* Compaiono quando passi sopra la riga (.db-item) */
+.db-item:hover .db-item-actions {
+    opacity: 1;
+}
+
+.action-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 2px;
+    transition: transform 0.2s;
+}
+
+.action-btn:hover {
+    background-color: #555;
+    transform: scale(1.3);
+}
+
+/* --- LAYOUT GESTIONE DB (Scroll Indipendente) --- */
+#database-view {
+    height: 100%; /* Occupa tutto lo spazio disponibile */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* Blocca lo scroll della pagina intera */
+    padding-bottom: 20px;
+    box-sizing: border-box;
+}
+
+.db-lists-container {
+    flex: 1; /* Prende tutto lo spazio rimanente sotto il box inserimento */
+    overflow: hidden; /* Fondamentale per far scrollare i figli */
+    display: flex;
+    gap: 40px;
+    width: 100%;
+    justify-content: center;
+    padding-bottom: 10px;
+}
+
+.db-column {
+    flex: 1;
+    padding: 0; /* Il padding lo gestiamo dentro per l'header */
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    max-width: 450px;
+}
+
+.db-column h3 {
+    margin: 0;
+    padding: 15px;
+    border-bottom: 2px solid #00bfe7;
+    border-radius: 12px 12px 0 0;
+    flex-shrink: 0; /* L'header non deve restringersi */
+}
+
+.db-list-scroll-area {
+    flex: 1;
+    overflow-y: auto; /* SOLO QUESTO SCROLLA */
+    padding: 10px;
+}
+
+/* --- TASTO INVIA GESTIONE (Più alto) --- */
+.btn-add-db {
+    margin-top: 25px; 
+    background-color: #28a745; 
+    width: 100%; 
+    font-size: 1.2rem;
+    padding: 15px 0; /* Padding aumentato */
+    font-weight: bold;
+}
+
+/* --- EDITING IN LINEA --- */
+.inline-edit-container {
+    display: flex;
+    width: 100%;
+    gap: 5px;
+}
+.inline-input {
+    flex: 1;
+    padding: 5px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: bold;
+    border: 2px solid #00bfe7;
+    border-radius: 4px;
+}
+
+/* --- NOTIFICHE CUSTOM (Toast) --- */
+#toast-notification {
+    visibility: hidden;
+    min-width: 250px;
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    border-radius: 4px;
+    padding: 16px;
+    position: fixed;
+    z-index: 1000;
+    left: 50%;
+    bottom: 30px;
+    transform: translateX(-50%);
+    font-size: 1rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    opacity: 0;
+    transition: opacity 0.3s, bottom 0.3s;
+}
+
+#toast-notification.show {
+    visibility: visible;
+    opacity: 1;
+    bottom: 50px;
+}
+#toast-notification.success { background-color: #28a745; }
+#toast-notification.error { background-color: #dc3545; }
+
+/* --- MODALE CONFERMA ELIMINAZIONE --- */
+.custom-modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+}
+.custom-modal-box {
+    padding: 25px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    width: 300px;
+}
+.modal-btn {
+    padding: 8px 20px;
+    margin: 10px 5px 0 5px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+.btn-yes { background: #dc3545; color: white; }
+.btn-no { background: #6c757d; color: white; }
+
+/* Chrome, Firefox, Safari, Opera */
+input::placeholder {
+    font-size: 0.85em; /* Riduci il valore per rimpicciolire (es: 10px o 0.8em) */
+    opacity: 0.7;      /* Opzionale: rende la scritta un po' più trasparente */
+}
+
+/* Internet Explorer 10-11 */
+input:-ms-input-placeholder {
+    font-size: 0.85em;
+}
+
+/* Microsoft Edge */
+input::-ms-input-placeholder {
+    font-size: 0.85em;
+}
+
+/* Colpisce la scritta "ESTERNA" */
+.esp-card label {
+    font-size: 40px;      /* Modifica i pixel per la grandezza generale */
+    font-weight: bold;    /* Rende la scritta in grassetto */
+    color: #555;          /* Cambia il colore se necessario */
+    text-align: center;
+}
+
+/* Colpisce specificamente il numero (es: 9, 10, 11) */
+.esp-card label span {
+    font-size: 40px;      /* Puoi rendere il numero leggermente più grande della scritta */
+    font-weight: bold;
+    color: #007bff;       /* Se vuoi dare un colore diverso solo al numero */
+}

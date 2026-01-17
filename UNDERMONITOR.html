@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>UNDERMONITOR TV4</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;900&display=swap" rel="stylesheet">
+    <script src="database.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div id="status-container" style="display: flex; align-items: center; justify-content: center; gap: 15px; flex: 1;">
+            <h1 id="status">UNDERMONITOR TV4</h1>
+        </div>
+    </header>
+
+<div class="toolbar">
+        <div class="mode-switch">
+            <button id="modeText" class="active" onclick="setMode('text')">SCRITTURA LIBERA</button>
+            <button id="modeDatabase" onclick="setMode('database')">MODALITA' SEMPLICE</button>
+            <button id="modeManagement" onclick="setMode('management')">GESTIONE DB</button>
+        </div>
+
+        <div class="master-actions">
+            <button class="btn-master btn-send-all" onclick="inviaPersonalizzatoTutto()">INVIA TUTTI</button>
+            <button class="btn-master btn-reset-all" onclick="resetTutto()">RESET TUTTI</button>
+        </div>
+    </div>
+
+    <div id="main-content" style="flex: 1; overflow-y: auto; padding: 20px;">
+        
+        <div class="grid-container" id="espControlGrid"></div>
+
+<div id="database-view" style="display: none;">
+            
+            <div class="esp-card" style="width: 100%; max-width: 600px; padding: 30px; margin: 0 auto 20px auto; flex-shrink: 0;">
+                <label style="font-size: 1.5rem; color: var(--rai-blue-dark); margin-bottom: 20px;">AGGIUNGI AL DATABASE</label>
+                
+                <div style="display: flex; gap: 20px; width: 100%; justify-content: center;">
+                    <div style="flex: 1;">
+                        <span style="display:block; font-weight:bold; color:#00bfe7; margin-bottom:5px;">CITTÀ</span>
+                        <input type="text" id="manage_citta" placeholder="NUOVA CITTÀ" 
+                               oninput="this.value = this.value.toUpperCase()"
+                               onkeydown="checkEnterManage(event)">
+                    </div>
+                    <div style="flex: 1;">
+                        <span style="display:block; font-weight:bold; color:#00bfe7; margin-bottom:5px;">GIORNALISTA</span>
+                        <input type="text" id="manage_giornalista" placeholder="Cognome" 
+                               oninput="formatJournalistInput(this)"
+                               onkeydown="checkEnterManage(event)">
+                    </div>
+                </div>
+
+                <button onclick="aggiungiDaGestione()" class="btn-card btn-add-db">
+                    AGGIUNGI
+                </button>
+            </div>
+
+            <div class="db-lists-container">
+                
+                <div class="db-column">
+                    <h3>LISTA CITTÀ</h3>
+                    <div class="db-list-scroll-area">
+                        <ul id="list-view-citta" class="db-list"></ul>
+                    </div>
+                </div>
+
+                <div class="db-column">
+                    <h3>LISTA GIORNALISTI</h3>
+                    <div class="db-list-scroll-area">
+                        <ul id="list-view-giornalisti" class="db-list"></ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div> <div id="toast-notification">Messaggio avviso</div>
+    
+    <div id="confirm-modal" class="custom-modal-overlay">
+        <div class="custom-modal-box">
+            <h3 style="margin-top:0;">Conferma eliminazione</h3>
+            <p>Sei sicuro di voler eliminare questa voce dal database?</p>
+            <button class="modal-btn btn-yes" id="btn-confirm-yes">SÌ, ELIMINA</button>
+            <button class="modal-btn btn-no" onclick="closeConfirmModal()">ANNULLA</button>
+        </div>
+    </div>
+
+    <footer class="app-footer">
+        <span>v1.1.4 - Francesco Loiudice</span>
+    </footer>
+    <!-- Importa la libreria client Socket.io -->
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+
+<script>
+  // Collegati al tuo server (se è in locale usa localhost, se su render usa l'URL)
+  const socket = io("http://localhost:3000"); 
+
+  // Salviamo un riferimento alla funzione originale
+  const originalInviaSingolo = window.inviaSingolo;
+
+  // Sovrascriviamo la funzione inviaSingolo per intercettare i dati
+  window.inviaSingolo = function(num) {
+    // 1. Esegui la logica originale (invio agli ESP)
+    originalInviaSingolo(num);
+
+    // 2. Recupera i dati che ti servono
+    const citta = document.getElementById(`citta_${num}`)?.value || "";
+    const giornalista = document.getElementById(`giornalista_${num}`)?.value || "";
+    const testoSemplice = document.getElementById(`input_${num}`)?.value || "";
+
+    // 3. Invia al server WebSocket
+    socket.emit('update_monitor', {
+      id: num,
+      citta: citta,
+      giornalista: giornalista,
+      text: testoSemplice
+    });
+    
+    console.log(`Dati inviati al web per Monitor ${num}`);
+  };
+</script>
+
+    <script src="script.js"></script>
+    <script src="shift.js"></script>
+    <script src="advanced-controls.js"></script>
+    <script src="text-trim2.js"></script>
+</body>
+</html>
